@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Todo Mini App</title>
+
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    body{
+      height:100vh;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      background: linear-gradient(135deg,#1d2671,#c33764);
+      overflow:hidden;
+    }
+
+    .container{
+      width:400px;
+      padding:30px;
+      border-radius:25px;
+      background: rgba(255,255,255,0.12);
+      backdrop-filter: blur(12px);
+      box-shadow: 0 8px 30px rgba(0,0,0,0.3);
+      animation: pop 0.8s ease;
+    }
+
+    @keyframes pop{
+      from{
+        transform: scale(0.8);
+        opacity:0;
+      }
+      to{
+        transform: scale(1);
+        opacity:1;
+      }
+    }
+
+    h1{
+      text-align:center;
+      color:white;
+      margin-bottom:25px;
+      letter-spacing:2px;
+      text-shadow:2px 2px 10px rgba(0,0,0,0.4);
+    }
+
+    .input-box{
+      display:flex;
+      gap:10px;
+    }
+
+    #inp{
+      flex:1;
+      padding:12px;
+      border:none;
+      border-radius:12px;
+      outline:none;
+      font-size:16px;
+      transition:0.3s;
+    }
+
+    #inp:focus{
+      transform:scale(1.03);
+      box-shadow:0 0 10px rgba(255,255,255,0.6);
+    }
+
+    #btn{
+      padding:12px 18px;
+      border:none;
+      border-radius:12px;
+      background:#00c853;
+      color:white;
+      font-weight:bold;
+      cursor:pointer;
+      transition:0.3s;
+    }
+
+    #btn:hover{
+      background:#00e676;
+      transform:translateY(-2px);
+    }
+
+    .task-container{
+      margin-top:25px;
+    }
+
+    .task{
+      padding:15px 18px;
+      border-radius:15px;
+      margin-top:15px;
+      color:white;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      font-size:17px;
+      box-shadow:0 5px 15px rgba(0,0,0,0.2);
+      animation: slide 0.4s ease;
+      transition:0.3s;
+    }
+
+    .task:hover{
+      transform:scale(1.02);
+    }
+
+    @keyframes slide{
+      from{
+        opacity:0;
+        transform:translateX(-50px);
+      }
+      to{
+        opacity:1;
+        transform:translateX(0);
+      }
+    }
+
+    .delete-btn{
+      background:white;
+      color:red;
+      border:none;
+      width:30px;
+      height:30px;
+      border-radius:50%;
+      cursor:pointer;
+      font-weight:bold;
+      transition:0.3s;
+    }
+
+    .delete-btn:hover{
+      background:red;
+      color:white;
+      transform:rotate(180deg);
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <div class="container">
+
+    <h1>✨ TODO LIST ✨</h1>
+
+    <div class="input-box">
+      <input type="text" id="inp" placeholder="Enter your task...">
+      <button id="btn" onclick="clicked()">Add</button>
+    </div>
+
+    <div class="task-container" id="taskContainer"></div>
+
+  </div>
+
+  <script>
+
+    function clicked() {
+
+      let input = document.getElementById("inp").value;
+
+      if(input.trim() === ""){
+        alert("Please enter a task");
+        return;
+      }
+
+      let arr = [
+        '#ff6b6b',
+        '#6c5ce7',
+        '#00b894',
+        '#0984e3',
+        '#e17055',
+        '#d63031',
+        '#2d3436',
+        '#fd79a8'
+      ];
+
+      let elem = document.createElement("div");
+      elem.classList.add("task");
+
+      elem.style.backgroundColor =
+      arr[Math.floor(Math.random() * arr.length)];
+
+      elem.innerHTML = `
+        <span>${input}</span>
+      `;
+
+      let del = document.createElement("button");
+      del.innerHTML = "✖";
+      del.classList.add("delete-btn");
+
+      del.addEventListener('click', function () {
+
+        elem.style.transform = "translateX(200px)";
+        elem.style.opacity = "0";
+
+        setTimeout(() => {
+          elem.remove();
+        }, 300);
+
+      });
+
+      elem.appendChild(del);
+
+      document.getElementById("taskContainer").appendChild(elem);
+
+      document.getElementById("inp").value = "";
+    }
+
+  let count = 0;
+
+  // ENTER KEY SUPPORT
+  document.getElementById("inp").addEventListener("keypress", function(e){
+    if(e.key === "Enter"){
+      clicked();
+    }
+  });
+
+  function clicked() {
+
+    let inputBox = document.getElementById("inp");
+    let input = inputBox.value;
+
+    // PREVENT EMPTY TASK
+    if(input.trim() === ""){
+      alert("Please enter a task");
+      return;
+    }
+
+    let arr = [
+      '#ff6b6b',
+      '#6c5ce7',
+      '#00b894',
+      '#0984e3',
+      '#e17055',
+      '#d63031',
+      '#2d3436',
+      '#fd79a8'
+    ];
+
+    // TASK DIV
+    let elem = document.createElement("div");
+    elem.classList.add("task");
+
+    elem.style.backgroundColor =
+    arr[Math.floor(Math.random() * arr.length)];
+
+    // TASK NUMBER
+    count++;
+
+    elem.innerHTML = `
+      <span>${count}. ${input}</span>
+    `;
+
+    // DELETE BUTTON
+    let del = document.createElement("button");
+    del.innerHTML = "✖";
+    del.classList.add("delete-btn");
+
+    del.addEventListener('click', function () {
+
+      elem.style.transform = "translateX(200px)";
+      elem.style.opacity = "0";
+
+      setTimeout(() => {
+        elem.remove();
+      }, 300);
+
+    });
+
+    elem.appendChild(del);
+
+    document.getElementById("taskContainer").appendChild(elem);
+
+    // CLEAR INPUT AFTER ADDING
+    inputBox.value = "";
+  }
+
+  </script>
+
+</body>
+</html>
